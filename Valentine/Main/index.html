@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="main-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amaya &amp; Chiranjit · Valentine's Week</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../access.js"></script>
+</head>
+<body>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Mode banner: tells you whether the theme is automatic, previewed, or the general mode -->
+  <div id="mode-banner" role="status"></div>
+
+  <header class="hero">
+    <p id="day-date" class="hero-date"></p>
+    <h1 id="day-title">Valentine's Celebration</h1>
+    <p id="day-message" class="hero-msg"></p>
+    <p id="day-emoji" class="hero-emoji" aria-hidden="true"></p>
+  </header>
+
+  <main>
+    <!-- Profiles: tap a photo to send a heart to the other person -->
+    <section class="profiles" aria-label="Amaya and Chiranjit">
+      <article class="card" id="card-amaya">
+        <button class="photo-btn" data-from="amaya" aria-label="Amaya: send a heart to Chiranjit">
+          <!-- REPLACE WITH AMAYA'S PHOTO: change src to e.g. "amaya.jpg" -->
+          <img id="photo-amaya" alt="Amaya" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f6c9d0'/%3E%3Ccircle cx='100' cy='78' r='36' fill='%23fff5ee'/%3E%3Cpath d='M30 190c6-48 36-70 70-70s64 22 70 70z' fill='%23fff5ee'/%3E%3C/svg%3E">
+        </button>
+        <h2>Amaya</h2>
+        <p class="role">Hearts received: <strong id="count-amaya">0</strong></p>
+        <p class="hint">Tap her photo to send Chiranjit a heart</p>
+      </article>
+
+      <div class="between" aria-hidden="true">♥</div>
+
+      <article class="card" id="card-chiranjit">
+        <button class="photo-btn" data-from="chiranjit" aria-label="Chiranjit: send a heart to Amaya">
+          <!-- REPLACE WITH CHIRANJIT'S PHOTO: change src to e.g. "chiranjit.jpg" -->
+          <img id="photo-chiranjit" alt="Chiranjit" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23d9c3b0'/%3E%3Ccircle cx='100' cy='78' r='36' fill='%23fff5ee'/%3E%3Cpath d='M30 190c6-48 36-70 70-70s64 22 70 70z' fill='%23fff5ee'/%3E%3C/svg%3E">
+        </button>
+        <h2>Chiranjit</h2>
+        <p class="role">Hearts received: <strong id="count-chiranjit">0</strong></p>
+        <p class="hint">Tap his photo to send Amaya a heart</p>
+      </article>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Tap a photo to send a heart.</p>
+
+    <!-- Gift panel -->
+    <section class="panel" aria-labelledby="gift-h">
+      <h2 id="gift-h">Send a gift</h2>
+      <div class="sender-row">
+        <label><input type="radio" name="dir" value="amaya" checked> Amaya → Chiranjit</label>
+        <label><input type="radio" name="dir" value="chiranjit"> Chiranjit → Amaya</label>
+      </div>
+      <div id="gift-grid" class="gift-grid"></div>
+      <label class="note-label">Add a note (optional)
+        <input id="gift-note" type="text" maxlength="80" placeholder="Forever yours…">
+      </label>
+      <button id="send-gift" class="send-btn">Send gift</button>
+      <div id="burst" class="burst" aria-hidden="true"></div>
+    </section>
+
+    <a class="send-btn activity-link" href="activities.html">SEE ACTIVITIES</a>
+  </main>
+
+  <footer>Made with love for Amaya &amp; Chiranjit</footer>
+  <script src="script.js"></script>
+</body>
+</html>
