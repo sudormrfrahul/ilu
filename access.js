@@ -3,9 +3,9 @@
   window.VALENTINE_START_AT = startAt;
 
   const path = window.location.pathname.toLowerCase();
-  const isComingSoon = path.endsWith("/timer/coming-soon.html");
+  const isComingSoon = path.endsWith("/coming-soon.html");
   const isActivities = path.endsWith("/activities.html");
-  const isMainPage = path.endsWith("/main/index.html");
+  const isMainPage = path.endsWith("/index.html");
   const hasStarted = new Date() >= startAt;
   let isAuthenticated = false;
 
@@ -20,7 +20,7 @@
 
   if (!hasStarted) {
     if (!isComingSoon) {
-      window.location.replace("../Timer/coming-soon.html");
+      window.location.replace("coming-soon.html");
       return;
     }
 
@@ -29,12 +29,12 @@
   }
 
   if (isComingSoon) {
-    window.location.replace("../Login/login.html");
+    window.location.replace("login.html");
     return;
   }
 
   if ((isMainPage || isActivities) && !isAuthenticated) {
-    window.location.replace("../Login/login.html");
+    window.location.replace("login.html");
     return;
   }
 
